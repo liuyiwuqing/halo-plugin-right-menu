@@ -32,5 +32,5 @@ onMounted(async () => {
     placeholder="留空使用 AI Foundation 默认语言模型"
     @update:model-value="props.context.node.input($event)"
   />
-  <p v-else class="text-sm text-gray-500">{{ message }}</p>
+  <p v-else class="text-sm text-foreground-muted">{{ message }}</p>
 </template>

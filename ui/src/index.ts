@@ -1,5 +1,6 @@
 import { definePlugin } from '@halo-dev/ui-shared'
 import { markRaw } from 'vue'
+import '@/assets/index.css'
 import MenuPreview from './components/MenuPreview.vue'
 import AiModelSetting from './components/AiModelSetting.vue'
 

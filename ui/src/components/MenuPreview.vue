@@ -69,7 +69,7 @@ const groups = computed(() => {
       if (key === 'auto')
         key = /^(ai|createQuote|saveReading|resumeReading)/.test(item.action || '')
           ? 'reading'
-          : /^copy/.test(item.action || '')
+          : (item.action || '').startsWith('copy')
             ? 'sharing'
             : /^(member|openLinksSubmit)/.test(item.action || '')
               ? 'interaction'
@@ -116,37 +116,42 @@ const style = computed(() => ({
 </template>
 
 <style scoped>
-.right-menu-preview-card {
-  max-width: 100%;
-  margin-top: 12px;
-  padding: 6px;
-  border: 1px solid #d1d5db;
-  background: #fff;
-  color: #111827;
-  box-shadow: 0 8px 24px #0001;
-}
-.right-menu-preview-card[data-theme='dark'] {
-  background: #111827;
-  color: #f8fafc;
-}
-@media (prefers-color-scheme: dark) {
-  .right-menu-preview-card[data-theme='auto'] {
-    background: #111827;
-    color: #f8fafc;
+@layer halo-plugins.right-menu {
+  .right-menu-preview-card {
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 6px;
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--ui-radius-lg);
+    background: var(--ui-color-surface);
+    color: var(--ui-color-foreground);
+    box-shadow: var(--ui-shadow-lg);
   }
-}
-.right-menu-preview-item {
-  padding: 7px 9px;
-  font-size: 14px;
-}
-.right-menu-preview-group {
-  padding: 7px 9px 3px;
-  font-size: 11px;
-  opacity: 0.65;
-}
-.right-menu-preview-help {
-  margin-top: 10px;
-  font-size: 12px;
-  color: #6b7280;
+  .right-menu-preview-card[data-theme='dark'] {
+    background: var(--ui-color-surface-elevated);
+  }
+  @media (prefers-color-scheme: dark) {
+    .right-menu-preview-card[data-theme='auto'] {
+      background: var(--ui-color-surface-elevated);
+    }
+  }
+  .right-menu-preview-item {
+    padding: 7px 9px;
+    border-radius: var(--ui-radius-sm);
+    font-size: 14px;
+  }
+  .right-menu-preview-item:hover {
+    background: var(--ui-color-surface-hover);
+  }
+  .right-menu-preview-group {
+    padding: 7px 9px 3px;
+    font-size: 11px;
+    color: var(--ui-color-foreground-muted);
+  }
+  .right-menu-preview-help {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--ui-color-foreground-muted);
+  }
 }
 </style>

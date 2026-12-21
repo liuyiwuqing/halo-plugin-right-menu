@@ -1,0 +1,6 @@
+@reference "tailwindcss";
+
+@import "tailwindcss/utilities.css" layer(halo-plugins.right-menu.utilities);
+@import "@halo-dev/design-tokens/tailwind.css";
+
+@source "../**/*.{vue,ts,tsx}";
