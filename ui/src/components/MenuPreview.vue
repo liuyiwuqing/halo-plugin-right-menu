@@ -120,19 +120,19 @@ const style = computed(() => ({
   max-width: 100%;
   margin-top: 12px;
   padding: 6px;
-  border: 1px solid #d1d5db;
-  background: #fff;
-  color: #111827;
+  border: 1px solid var(--ui-color-border-strong);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-foreground);
   box-shadow: 0 8px 24px #0001;
 }
 .right-menu-preview-card[data-theme='dark'] {
-  background: #111827;
-  color: #f8fafc;
+  background: var(--ui-color-foreground);
+  color: var(--ui-color-surface-subtle);
 }
 @media (prefers-color-scheme: dark) {
   .right-menu-preview-card[data-theme='auto'] {
-    background: #111827;
-    color: #f8fafc;
+    background: var(--ui-color-foreground);
+    color: var(--ui-color-surface-subtle);
   }
 }
 .right-menu-preview-item {
@@ -147,6 +147,6 @@ const style = computed(() => ({
 .right-menu-preview-help {
   margin-top: 10px;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted);
 }
 </style>
