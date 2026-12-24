@@ -8,6 +8,7 @@ group = 'site.muyin.rightmenu'
 
 ext {
     haloPlatformVersion = '2.28.0'
+    mcpServerApiVersion = '1.5.0'
 }
 
 repositories {
@@ -18,9 +19,11 @@ dependencies {
     implementation platform("run.halo.tools.platform:plugin:$haloPlatformVersion")
     compileOnly 'run.halo.app:api'
     compileOnly('run.halo.aifoundation:api:1.1.1') { transitive = false }
+    compileOnly "run.halo.mcpserver:api:$mcpServerApiVersion"
 
     testImplementation 'run.halo.app:api'
     testImplementation('run.halo.aifoundation:api:1.1.1') { transitive = false }
+    testImplementation "run.halo.mcpserver:api:$mcpServerApiVersion"
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'io.projectreactor:reactor-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
