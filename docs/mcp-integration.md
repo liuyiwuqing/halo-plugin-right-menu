@@ -21,7 +21,7 @@
 - 路径规则语义与主题端一致：排除规则优先于启用规则；启用路径为空表示全站启用；支持精确路径、`/**`、`/*`、`/posts/{slug}`。
 - 仅暴露只读查询；菜单项的启用/排序、路径配置与 AI 开关修改仍走控制台设置表单，避免 MCP 写入与设置保存并发覆盖。
 - 不输出 AI 网关/模型凭证（`RightMenuAiSetting` 仅含开关、模型名与限额字段；模型凭证由 `ai-foundation` 管理）。
-- 错误映射沿用 `McpToolSupport`：参数非法 → `INVALID_ARGUMENT`，异常 → `INTERNAL` 且不泄漏异常正文；权限由 MCP Server 统一控制。
+- 错误码：参数非法 → `INVALID_ARGUMENT`，资源不存在 → `NOT_FOUND`，冲突 → `CONFLICT`，授权失败 → `FORBIDDEN`，内部 4.5 秒超时 → `TOOL_TIMEOUT`，其余异常 → `INTERNAL` 且不泄漏异常正文；权限由 MCP Server 统一控制。
 
 ## 验证
 
