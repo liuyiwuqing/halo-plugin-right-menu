@@ -20,7 +20,7 @@ spec:
   displayName: "全能右键"
   description: "为 Halo 博客主题页面注入可配置的自定义右键菜单。"
   pluginDependencies:
-    "PluginMember?": ">=1.1.4-alpha6"
+    "PluginMember?": ">=1.3.0"
     "LinksSubmit?": ">=2.3.5"
     "ai-foundation?": ">=1.1.1 & <2.0.0"
     "mcp-server?": ">=1.5.0 & <2.0.0"
